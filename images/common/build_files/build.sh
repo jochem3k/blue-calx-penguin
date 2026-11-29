@@ -85,56 +85,39 @@ rm -rf /var/cache/dnf5 /var/cache/libdnf5
 # Run Bluebuild Flatpak module
 /tmp/scripts/run_module.sh 'default-flatpaks' '{
   "type": "default-flatpaks",
-  "configurations": [
-    {
-      "notify": false,
-      "scope": "system",
-      "repo": {
-        "url": "https://dl.flathub.org/repo/flathub.flatpakrepo",
-        "name": "flathub",
-        "title": "Flathub (system)"
-      },
-      "install": [
-        "io.github.Foldex.AdwSteamGtk",
-        "com.bitwarden.desktop",
-        "com.rafaelmardojai.Blanket",
-        "hu.irl.cameractrls",
-        "org.cockpit_project.CockpitClient",
-        "com.github.finefindus.eyedropper",
-        "org.filezillaproject.Filezilla",
-        "com.github.tchx84.Flatseal",
-        "org.gimp.GIMP",
-        "io.gitlab.adhami3310.Impression",
-        "org.libreoffice.LibreOffice",
-        "com.mojang.Minecraft",
-        "md.obsidian.Obsidian",
-        "com.vysp3r.ProtonPlus",
-        "net.nokyan.Resources",
-        "com.rustdesk.RustDesk",
-        "com.spotify.Client",
-        "com.valvesoftware.Steam",
-        "io.github.flattool.Warehouse",
-        "dev.zed.Zed",
-        "app.zen_browser.zen",
-        "io.github.kolunmi.Bazaar",
-        "org.mozilla.firefox",
-        "com.usebottles.bottles",
-        "com.discordapp.Discord"
-      ]
-    },
-    {
-      "notify": false,
-      "scope": "system",
-      "repo": {
-        "url": "https://flatpak.ladybird.org/ladybird.flatpakrepo",
-        "name": "ladybird",
-        "title": "Ladybird (system)"
-      },
-      "install": [
-        "org.ladybird.Ladybird"
-      ]
-    }
-  ]
+  "notify": false,
+  "system": {
+    "repo-url": "https://dl.flathub.org/repo/flathub.flatpakrepo",
+    "repo-name": "flathub",
+    "repo-title": "Flathub (system)",
+    "install": [
+      "io.github.Foldex.AdwSteamGtk",
+      "com.bitwarden.desktop",
+      "com.rafaelmardojai.Blanket",
+      "hu.irl.cameractrls",
+      "org.cockpit_project.CockpitClient",
+      "com.github.finefindus.eyedropper",
+      "org.filezillaproject.Filezilla",
+      "com.github.tchx84.Flatseal",
+      "org.gimp.GIMP",
+      "io.gitlab.adhami3310.Impression",
+      "org.libreoffice.LibreOffice",
+      "com.mojang.Minecraft",
+      "md.obsidian.Obsidian",
+      "com.vysp3r.ProtonPlus",
+      "net.nokyan.Resources",
+      "com.rustdesk.RustDesk",
+      "com.spotify.Client",
+      "com.valvesoftware.Steam",
+      "io.github.flattool.Warehouse",
+      "dev.zed.Zed",
+      "app.zen_browser.zen",
+      "io.github.kolunmi.Bazaar",
+      "org.mozilla.firefox",
+      "com.usebottles.bottles",
+      "com.discordapp.Discord"
+    ]
+  }
 }'
 
 ### Copy the COMMON system_files into the image

@@ -34,20 +34,17 @@ rm -rf /var/cache/dnf5 /var/cache/libdnf5
 # Run Bluebuild Flatpak module
 /tmp/scripts/run_module.sh 'default-flatpaks' '{
   "type": "default-flatpaks",
-  "configurations": [
-    {
-      "notify": false,
-      "scope": "system",
-      "install": [
-        "io.github.celluloid_player.Celluloid",
-        "com.mattjakeman.ExtensionManager",
-        "page.tesk.Refine",
-        "org.gnome.Calendar",
-        "org.gnome.Epiphany",
-        "org.gnome.Maps"
-      ]
-    }
-  ]
+  "notify": false,
+  "system": {
+    "install": [
+      "io.github.celluloid_player.Celluloid",
+      "com.mattjakeman.ExtensionManager",
+      "page.tesk.Refine",
+      "org.gnome.Calendar",
+      "org.gnome.Epiphany",
+      "org.gnome.Maps"
+    ]
+  }
 }'
 
 ### Bluebuild Gnome extensions module ("Caffeine","Just Perfection","Clipboard Indicator","AppIndicator and KStatusNotifierItem Support","Tiling Shell","Quick Close in Overview").
