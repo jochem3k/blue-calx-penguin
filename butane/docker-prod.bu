@@ -60,7 +60,6 @@ systemd:
       contents: |
         [Unit]
         Description=Mount Dedicated Storage for Docker Data
-        Before=docker.service podman.service containerd.service
 
         [Mount]
         What=/dev/disk/by-label/Docker
@@ -76,7 +75,6 @@ systemd:
       contents: |
         [Unit]
         Description=Mount Dedicated Storage for Containerd Data
-        Before=docker.service podman.service containerd.service
 
         [Mount]
         What=/dev/disk/by-label/Containerd
@@ -86,3 +84,21 @@ systemd:
 
         [Install]
         WantedBy=local-fs.target
+
+    - name: containerd.service
+      enabled: true
+      dropins:
+        - name: 10-wait-for-mount.conf
+          contents: |
+            [Unit]
+            Requires=var-lib-containerd.mount
+            After=var-lib-containerd.mount
+
+    - name: docker.service
+      enabled: true
+      dropins:
+        - name: 10-wait-for-mount.conf
+          contents: |
+            [Unit]
+            Requires=var-lib-docker.mount
+            After=var-lib-docker.mount
