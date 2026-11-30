@@ -19,7 +19,7 @@
             "disable": false
         },
         "fwupd": {
-            "disable":false,
+          "disable":true,
              "binary-path": "/usr/bin/fwupdmgr"
         },
         "system": {
